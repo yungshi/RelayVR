@@ -1,0 +1,68 @@
+{
+  "status": "layout_checked_only",
+  "input_sha256": "1d91296697ccfb3720c43ad5fabe2d46d1c2a405cdd8dab830debc69a0ee1cff",
+  "builder_sha256": "4b056e332824bb8a4b02cebb195f0e1eba0e03302d3f8ba942e9d48bf9e2eeb2",
+  "boxes": 412,
+  "solid": 342,
+  "stations": [
+    {
+      "id": "A",
+      "cm": [
+        1500.0,
+        -130.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M",
+      "cm": [
+        -395.0,
+        -541.0,
+        300.0
+      ]
+    },
+    {
+      "id": "B",
+      "cm": [
+        -1500.0,
+        -130.0,
+        0.0
+      ]
+    }
+  ],
+  "material_colours": [
+    "19ACA2",
+    "227F8A",
+    "28374F",
+    "3169A2",
+    "3377B7",
+    "354660",
+    "369D83",
+    "37918D",
+    "396FA0",
+    "3A76A1",
+    "3E6CAB",
+    "4384B6",
+    "455B75",
+    "597795",
+    "65819A",
+    "667C97",
+    "6EF3D0",
+    "738297",
+    "8392A4",
+    "976F54",
+    "AD643D",
+    "B9CDE2",
+    "CA8154",
+    "CCD5D9",
+    "DC9B5B",
+    "DF6843",
+    "E4F1FA",
+    "F7A927",
+    "FFBB39"
+  ],
+  "target": "/Game/Quay/P03/L_FrostQuay_P03",
+  "units": "UE cm (x,-z,y) * 100",
+  "visual_test": false,
+  "device_test": false
+}

@@ -1,0 +1,67 @@
+{
+  "standalone": {
+    "rev": "170",
+    "bones": 70,
+    "cubes": 4195,
+    "test": "Node with DOM and renderer stubs, CPU scene matrices",
+    "browser": false,
+    "UE": false,
+    "Quest2": false
+  },
+  "views": [
+    "입고 창고",
+    "중앙 연결교",
+    "야외 선적장",
+    "창고 정문",
+    "파란 통로",
+    "관측실",
+    "하부 길",
+    "노란 컨테이너",
+    "녹색 야드",
+    "남쪽 출발",
+    "북쪽 출발",
+    "창고 뒷문"
+  ],
+  "delivery": "A -> M -> B, pause / resume, reset checked",
+  "walk": "central underpass, A > east stairs > observation room > M > west stairs > B, floors and collisions checked",
+  "routes": [
+    {
+      "start": "남쪽 출발",
+      "grid_m": 0.25,
+      "count": 17701,
+      "reachable": [
+        "입고 창고",
+        "중앙 연결교",
+        "야외 선적장",
+        "창고 정문",
+        "파란 통로",
+        "관측실",
+        "하부 길",
+        "노란 컨테이너",
+        "녹색 야드",
+        "남쪽 출발",
+        "북쪽 출발",
+        "창고 뒷문"
+      ]
+    },
+    {
+      "start": "북쪽 출발",
+      "grid_m": 0.25,
+      "count": 17701,
+      "reachable": [
+        "입고 창고",
+        "중앙 연결교",
+        "야외 선적장",
+        "창고 정문",
+        "파란 통로",
+        "관측실",
+        "하부 길",
+        "노란 컨테이너",
+        "녹색 야드",
+        "남쪽 출발",
+        "북쪽 출발",
+        "창고 뒷문"
+      ]
+    }
+  ]
+}

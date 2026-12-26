@@ -1,0 +1,12 @@
+{
+  "files": 16,
+  "backup": 10,
+  "stage": 412,
+  "korean_glyphs": 276,
+  "movement_formula": 31752,
+  "height_formula": 8,
+  "uv_corners": 26685,
+  "android_syntax_only": 4,
+  "ue_asset_load": "CHECK_OK",
+  "unverified": "No runtime, shader rendering, Quest headset, APK build or install. Bot arm disappearance not reproduced."
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>빙점 부두 · 제3 화물 터미널</title>
+<style>
+:root{color-scheme:dark;--d:#0d1c2a;--l:#294156;--p:#14283a;--t:#75e6d0;--y:#ffba47;--text:#eaf3fa}
+*{box-sizing:border-box}body{margin:0;background:var(--d);font:15px/1.62 "Malgun Gothic",sans-serif;color:var(--text);word-break:keep-all}
+header,main,footer{max-width:1670px;margin:auto;padding:0 clamp(14px,3vw,58px)}
+header,.bar,footer,.row,nav,.group{display:flex;align-items:center;gap:10px}header{height:92px;justify-content:space-between}
+b{font-weight:700}h1{font-size:28px;letter-spacing:-1.6px;line-height:1;margin:0;display:flex;gap:14px;align-items:center}
+h1:before{content:"";width:9px;height:31px;transform:skew(-10deg);background:var(--y);box-shadow:6px 0 0 var(--d),10px 0 0 var(--y);margin-right:8px}
+small,.eyebrow,footer{color:#a1bcd1;font-size:12px;letter-spacing:.06em}
+button{color:var(--text);background:#1a3247;border:1px solid #36546e;font:inherit;padding:10px 16px;border-radius:7px;cursor:pointer;font-size:14px;line-height:1.45}
+button:hover{background:#26455f}button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+button[aria-pressed=true]{background:#214847;border-color:#57c9bc;color:var(--t)}
+button:disabled{opacity:.5;cursor:default}.orange,.orange:hover{color:#16202d;background:var(--y);font-weight:bold;border-color:#f9c15b}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.stage{position:relative;overflow:hidden;background:#122434;isolation:isolate;border-radius:12px 12px 0 0;min-height:405px;aspect-ratio:1.6}
+img,#surface,canvas{display:block;width:100%;height:100%;object-fit:contain}img,#surface{position:absolute;inset:0}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+[hidden]{display:none!important}.view,.panel{border-radius:13px;border:1px solid var(--l);background:var(--p);overflow:hidden}.view{align-self:start}
+.mode{position:absolute;top:17px;left:17px;padding:6px 13px;border:1px solid #cce8f944;background:#0b192edb;letter-spacing:.05em;font-size:12px;border-radius:5px;pointer-events:none}
+#notice{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);max-width:90%;background:#081522d9;padding:7px 16px;font-size:13px;border-radius:7px;text-align:center;white-space:nowrap}
+.bar{padding:15px 18px;justify-content:space-between;flex-wrap:wrap}#hint{color:#bfd3e3;font-size:13px;flex:1;min-width:190px}
+.panel{padding:22px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{color:var(--t);font-weight:bold;letter-spacing:.13em}h2{line-height:1.32;font-size:24px;letter-spacing:-1px;margin:5px 0 11px}p{color:#bfd1df;font-size:14px;margin:0}
+.part{border-top:1px solid var(--l);padding-top:15px}.row>*{flex:1}.row button{padding:10px 4px;white-space:nowrap}.group{gap:7px;flex-wrap:wrap}
+.group button{flex:1;padding:9px;min-width:112px;text-align:left}.group button b{color:var(--t);margin-right:5px}
+#task{font-size:16px;margin-top:8px;display:block}#action{width:100%;padding:13px;margin-top:15px}#status{font-size:13px;min-height:42px;margin-top:6px}
+.progress{display:flex;gap:5px;margin-top:12px}.progress i{flex:1;background:#354d62;height:4px;border-radius:3px}.progress i.done{background:var(--t)}.progress i.current{background:var(--y)}
+footer{justify-content:space-between;margin:18px auto 26px}nav button{min-width:85px}
+@media(max-width:1000px){main{grid-template-columns:1fr}.stage{min-height:0}.panel{display:grid;grid-template-columns:1fr 1fr}.part{border:0;padding-top:0}.group button{min-width:42%}}
+@media(max-width:650px){header{height:auto;padding-block:18px;flex-wrap:wrap}h1{font-size:23px}nav{width:100%;gap:6px}nav button{flex:1}.panel{display:flex}.mode{top:7px;left:7px}.stage{aspect-ratio:1.36}.bar{padding:11px;gap:7px}footer{flex-wrap:wrap}#notice{white-space:normal;width:90%}}
+#map{cursor:crosshair;background:#152639}.panel{gap:13px;padding:18px}.part{padding-top:11px}.group button{font-size:13px;line-height:1.45;min-width:44%;padding:7px 8px}.group button b{font-size:12px}.group .route{flex:1;min-width:25%;text-align:center}.group .route b{color:var(--y)}.group{padding-top:4px}
+#radar{position:absolute;top:14px;right:14px;width:16%;min-width:78px;max-width:141px;border:1px solid #c6e0fd56;background:#0d1c2ae3;border-radius:9px;padding:5px;pointer-events:none}
+#radar svg{display:block;width:100%}.stage{background:#142539}.stage:has(#map:not([hidden])){aspect-ratio:1.374}
+@media(min-width:1001px){.panel{gap:11px}main{grid-template-columns:minmax(0,1fr) 335px}.stage{min-height:min(590px,43vw)}}@media(max-width:680px){.group button{min-width:41%}#radar{min-width:54px;top:6px;right:6px;padding:2px}}
+#cut{cursor:crosshair;background:#162941}.stage:has(#cut:not([hidden])){aspect-ratio:1.37}#caption{max-width:76%}#notice{pointer-events:none}
+@media(max-width:730px){nav button{padding:9px 5px;min-width:0;white-space:nowrap;font-size:13px}.stage:has(#cut:not([hidden])){aspect-ratio:.86}.stage:has(#map:not([hidden])){aspect-ratio:1.37}}
+</style>
+<header><div style="display:flex;align-items:center;gap:22px"><h1>빙점 부두</h1><small style="flex:none">FROST QUAY &nbsp; / &nbsp; 03</small></div><nav><button id="photo" aria-pressed="true">전경</button><button id="plan">평면도</button><button id="top">지붕 열기</button><button id="live">3D 탐색</button></nav></header>
+<main>
+<section class="view">
+<div class="stage" id="stage">
+<img id="poster" alt="설산과 빙벽 아래 세 구역으로 나뉜 극지 화물 부두" src="data:image/png;base64,@PHOTO@">
+<img id="map" hidden alt="오른쪽 A 창고, 중앙, 왼쪽 B 야드와 북쪽 및 남쪽 출발 구역" src="data:image/png;base64,@MAP@">
+<img id="cut" hidden alt="지붕과 천장을 숨긴 수직 조감도" src="data:image/png;base64,@CUT@"><div id="surface" hidden></div><div id="radar" hidden>@RADAR@</div><div class="mode" id="caption">배치 초안 &nbsp; / &nbsp; 부두 전경</div><div id="notice" hidden></div>
+</div>
+<div class="bar"><div id="hint">전경과 평면도는 정지 화면입니다. 3D는 직접 시작할 때만 작동합니다.</div><button id="pause" hidden>정지</button><button id="fit" hidden>시점 복원</button><button id="start" class="orange">3D 시작 →</button></div>
+</section>
+<aside class="panel">
+<div><div class="eyebrow">극지 물류 기지 &nbsp; / &nbsp; 설계 03</div><h2>마지막 화물</h2><p>오른쪽 A 창고에서 왼쪽 B 선적장까지 마지막 화물을 보내세요. 중앙 연결교에 오르면 상자의 위치를 확인할 수 있습니다.</p></div>
+<div class="part"><b>이동 방식</b><div class="row" style="margin:10px 0"><button id="jump" aria-pressed="true">지점 이동</button><button id="walk">자유 이동</button></div><p id="tips">지점을 선택하면 바로 그 위치에서 주위를 둘러볼 수 있습니다.</p></div>
+<div class="part"><div class="group">
+
+<button class="route" data-at="0"><b>A</b>창고</button><button class="route" data-at="1">중앙교</button><button class="route" data-at="2"><b>B</b>야드</button>
+</div><div class="group">
+<button data-at="3">창고 정문</button><button data-at="4">파란 통로</button><button data-at="5">관측실</button><button data-at="6">하부 길</button><button data-at="7">노란 컨테이너</button><button data-at="8">녹색 야드</button>
+<button data-at="9"><b>S</b> 남쪽 출발</button><button data-at="10"><b>N</b> 북쪽 출발</button><button data-at="11">창고 뒷문</button><button id="over">항만 전경 ↗</button>
+</div></div>
+<div class="part"><small id="counter">진행 &nbsp; 0 / 3</small><div class="progress"><i class="current"></i><i></i><i></i></div><b id="task">A · 창고에서 입고 확인</b><p id="status">입고 지점에서 컨베이어를 가동합니다.</p><button id="action" class="orange">A 창고로 이동</button></div>
+</aside>
+</main>
+<footer><span>빙점 부두 P03 &nbsp; · &nbsp; 44 × 53 m &nbsp; · &nbsp; V24 봇 1대</span><span>PC 탐색용 시안   ·   3D는 지점을 선택하거나 시작 버튼을 누를 때 켜집니다.</span><button id="reset">처음부터</button></footer>
+<script>
+'use strict';
+const layout=@LAYOUT@;
+function loadThree(){
+@THREE@
+}
+@BOT@
+@BEYOND@
+@YARD@
+@APP@
+</script></html>

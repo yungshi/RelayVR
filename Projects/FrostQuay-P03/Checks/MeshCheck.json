@@ -1,0 +1,17 @@
+{
+  "name": "FrostQuay_P03.glb",
+  "sections": [
+    "Glacier range and ocean",
+    "Weather dome and beacons",
+    "Freighter and cranes",
+    "Pier",
+    "B   Loading yard",
+    "A   Cold store",
+    "Central passage"
+  ],
+  "vertices": 125519,
+  "triangles": 61094,
+  "bytes": 5258040,
+  "binary_checked": true,
+  "engine_import": false
+}

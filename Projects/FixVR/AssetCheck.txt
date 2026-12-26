@@ -1,0 +1,4 @@
+[2026.12.16-11.16.30:075][  0]LogPython: CHECK skeletal usage enabled
+[2026.12.16-11.16.30:403][  0]LogPython: CHECK arms ['RB195_00_Pelvis_M00', 'RB195_01_Torso_M00', 'RB195_02_Head_M00', 'RB195_03_LeftUpperArm_M00', 'RB195_04_LeftForearm_M00', 'RB195_05_LeftHand_M00', 'RB195_06_LeftThigh_M00', 'RB195_07_LeftShin_M00', 'RB195_08_LeftFoot_M00', 'RB195_09_RightUpperArm_M00', 'RB195_10_RightForearm_M00', 'RB195_11_RightHand_M00', 'RB195_12_RightThigh_M00', 'RB195_13_RightShin_M00', 'RB195_14_RightFoot_M00']
+[2026.12.16-11.16.30:590][  0]LogPython: CHECK_OK
+[2026.12.16-11.16.30:592][  0]LogInit: Display: Success - 0 error(s), 0 warning(s)
